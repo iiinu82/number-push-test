@@ -46,6 +46,10 @@ function App() {
 
   //! 通知を許可する関数
   const handleNotificationPermission = async () => {
+    if (typeof Notification === "undefined") {
+      console.log("このブラウザは通知に対応していません");
+      return;
+    }
     try {
       const permission = await Notification.requestPermission();
 
@@ -380,14 +384,15 @@ function App() {
           <button className="saveButton" onClick={handleSaveSettings}>
             設定を保存(上書き)
           </button>
-          {Notification.permission !== "granted" && (
-            <button
-              className="permissionButton"
-              onClick={handleNotificationPermission}
-            >
-              この端末への通知を許可する
-            </button>
-          )}
+          {typeof Notification !== "undefined" &&
+            Notification.permission !== "granted" && (
+              <button
+                className="permissionButton"
+                onClick={handleNotificationPermission}
+              >
+                この端末への通知を許可する
+              </button>
+            )}
         </section>
       </main>
 
